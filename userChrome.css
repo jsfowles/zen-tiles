@@ -1,0 +1,293 @@
+/*
+ * Tiles, a theme for Zen Browser.
+ *
+ * True black, near-black square tiles with no gaps or drawn lines, numbered
+ * tabs, and one coral accent. Built against Zen 1.26b.
+ * https://github.com/jsfowles/zen-tiles
+ */
+
+:root {
+  --tiles-bg: #000000;
+  --tiles-tile: #040405;
+  --tiles-hover: #0c0c0d;
+  --tiles-selected: #131314;
+  --tiles-rule: #222222;
+  --tiles-text: #ffffff;
+  --tiles-muted: #8a8a8a;
+  --tiles-dim: #5f5f5f;
+  --tiles-accent: #e07a5f;
+  --tiles-audio: #ff5580;
+  --tiles-pinned: #b595d4;
+  --tiles-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* Zen builds most of its colors from these. The workspace color picker writes
+   the first three inline, so they need !important to hold. */
+:root {
+  --zen-primary-color: var(--tiles-accent) !important;
+  --toolbox-textcolor: var(--tiles-text) !important;
+  --toolbar-color-scheme: dark !important;
+
+  --zen-branding-paper: var(--tiles-bg) !important;
+  --zen-branding-dark: var(--tiles-bg) !important;
+  --zen-themed-toolbar-bg-transparent: var(--tiles-bg) !important;
+  --zen-colors-border: var(--tiles-rule) !important;
+  --zen-colors-tertiary: var(--tiles-tile) !important;
+  --zen-colors-input-bg: var(--tiles-tile) !important;
+  --zen-urlbar-background: var(--tiles-tile) !important;
+  --zen-dialog-background: var(--tiles-tile) !important;
+  --arrowpanel-background: var(--tiles-tile) !important;
+  --arrowpanel-color: var(--tiles-text) !important;
+  --arrowpanel-border-color: var(--tiles-rule) !important;
+  --toolbarbutton-background-color-hover: var(--tiles-hover) !important;
+  --tab-selected-bgcolor: var(--tiles-selected) !important;
+  --tab-selected-textcolor: var(--tiles-text) !important;
+
+  --zen-border-radius: 0px !important;
+  --zen-native-inner-radius: 0px !important;
+  --zen-webview-border-radius: 0px !important;
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --border-radius-medium: 0px !important;
+  --button-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+}
+
+/* Zen paints the window and toolbar from these two layers, set per workspace. */
+.zen-browser-generic-background {
+  --zen-main-browser-background: var(--tiles-bg) !important;
+  --zen-main-browser-background-old: var(--tiles-bg) !important;
+  --zen-main-browser-background-toolbar: var(--tiles-bg) !important;
+  --zen-main-browser-background-toolbar-old: var(--tiles-bg) !important;
+  --zen-grainy-background-opacity: 0 !important;
+  --zen-grainy-background-opacity-old: 0 !important;
+}
+
+/* The browser is dark. Web pages keep their own light or dark setting. */
+#main-window,
+#main-window panel,
+#main-window menupopup,
+#main-window .zen-browser-generic-background,
+#main-window #urlbar[breakout-extend],
+#main-window #browser,
+#main-window #zen-toast-container {
+  color-scheme: dark !important;
+}
+
+/* Tabs: flat tiles, gray until open. The open tab lifts and gets a 2px
+   accent edge. */
+#tabbrowser-tabs {
+  --tab-margin-block: 0px !important;
+  --tab-background-color-selected: var(--tiles-selected) !important;
+}
+
+.tabbrowser-tab .tab-background {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: var(--tiles-tile) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab:hover .tab-background {
+  background: var(--tiles-hover) !important;
+}
+
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+  background: var(--tiles-selected) !important;
+  box-shadow: inset 2px 0 0 var(--tiles-accent) !important;
+}
+
+.tabbrowser-tab:not([selected], [visuallyselected]) {
+  color: var(--tiles-muted) !important;
+}
+
+/* Essentials are one block of tiles with no gaps. Doubled class to outrank
+   mods that set their own gap. */
+.zen-essentials-container.zen-essentials-container {
+  gap: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+.tabbrowser-tab[zen-essential] {
+  margin: 0 !important;
+}
+
+/* Zen paints the open essential with a rounded, accent-tinted fill and a
+   blurred copy of its icon. Neither belongs on a flat tile. */
+.tabbrowser-tab[zen-essential] .tab-background::before,
+.tabbrowser-tab[zen-essential] .tab-background::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Folders use a tab stack: two offset tiles, gray, with a line inside the
+   front one while the folder is open. Zen's own drawn folder is hidden, and
+   a custom folder icon with it. */
+.tab-group-folder-icon {
+  & svg {
+    visibility: hidden !important;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 16px;
+    height: 16px;
+    background-color: var(--tiles-muted);
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='square'><path d='M4.5 2.5h9v9'/><path d='M2.5 4.5h9v9h-9z'/></svg>") center / 16px no-repeat;
+  }
+}
+
+zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon::before {
+  background-color: #b0b0b0;
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='square'><path d='M4.5 2.5h9v9'/><path d='M2.5 4.5h9v9h-9z'/><path d='M5 9h4'/></svg>");
+}
+
+/* Numbered tabs. Numbering restarts in each workspace and runs through
+   pinned, then open tabs. The number takes the tab's state: accent when
+   open, pink while playing audio, purple when pinned. */
+:has(> .zen-workspace-pinned-tabs-section) {
+  counter-reset: tiles-tab;
+}
+
+:root[zen-sidebar-expanded="true"]
+  .tabbrowser-tab:not([zen-essential], [zen-empty-tab], [zen-glance-tab], [hidden]) {
+  counter-increment: tiles-tab;
+
+  & .tab-content::before {
+    content: counter(tiles-tab, decimal-leading-zero);
+    flex: none;
+    width: 18px;
+    margin-inline-end: 6px;
+    font-family: var(--tiles-mono);
+    font-size: 11px;
+    color: var(--tiles-dim);
+  }
+
+  &[pinned] .tab-content::before {
+    color: var(--tiles-pinned);
+  }
+
+  &:is([soundplaying], [activemedia-blocked]) .tab-content::before {
+    color: var(--tiles-audio);
+  }
+
+  &:is([selected], [visuallyselected]) .tab-content::before {
+    color: var(--tiles-accent);
+  }
+}
+
+.zen-current-workspace-indicator-name {
+  font-family: var(--tiles-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--tiles-accent) !important;
+}
+
+/* The top bar, when shown, is one flat tile: back, forward and reload, then a
+   left-aligned mono address that fills the bar. The buttons sit exactly
+   where Zen's developer bar puts its own (6px in, 28px buttons, 4px apart),
+   so they don't move when a tab switches to localhost. */
+#zen-appcontent-navbar-wrapper {
+  background: var(--tiles-tile) !important;
+}
+
+#nav-bar {
+  background: transparent !important;
+  padding-inline: 6px !important;
+
+  & #nav-bar-customization-target {
+    padding-inline-start: 0 !important;
+  }
+
+  & :is(#back-button, #forward-button, #stop-reload-button, #reload-button, #stop-button) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  & :is(#back-button, #forward-button) {
+    margin-inline-end: 4px !important;
+  }
+
+  & :is(#back-button, #forward-button, #reload-button, #stop-button) > .toolbarbutton-icon {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 5px !important;
+  }
+
+  & toolbarspring {
+    display: none !important;
+  }
+
+  & #urlbar-container {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+  }
+}
+
+#urlbar:not([breakout-extend]) {
+  & .urlbar-background {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  &:hover .urlbar-background {
+    background: var(--tiles-hover) !important;
+  }
+
+  & .urlbar-input {
+    font-family: var(--tiles-mono) !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Zen's developer bar (localhost tabs, Zen 1.26b and later) as one more tile:
+   no stripes, a coral DEV, a mono address. */
+.zen-browser-toolbar[developer] {
+  background-color: var(--tiles-tile) !important;
+  background-image: none !important;
+  border-bottom: none !important;
+  color: var(--tiles-text) !important;
+
+  & > .zen-browser-toolbar-navigation::after {
+    content: "DEV";
+    align-self: center;
+    margin-inline: 8px 4px;
+    font-family: var(--tiles-mono);
+    font-size: 11px;
+    color: var(--tiles-accent);
+  }
+
+  & .zen-browser-toolbar-input {
+    font-family: var(--tiles-mono) !important;
+    font-size: 11px !important;
+  }
+}
+
+/* On localhost tabs the developer bar carries the address, so the top bar
+   collapses and the developer bar is the only one. The top bar comes back
+   while the address field is in use (Cmd+L). Zero height instead of
+   display: none keeps the field focusable. */
+:root:has(.tabbrowser-tab[zen-developer-mode][selected]:not([split-view]))
+  #zen-appcontent-navbar-wrapper:not(:has(#urlbar:is([breakout-extend], [zen-inline-urlbar], [focused]))) {
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Zen hides these in the developer bar because the top bar has them. With
+   the top bar collapsed, back, forward and reload live here. */
+.zen-browser-toolbar[developer] > .zen-browser-toolbar-navigation {
+  display: flex !important;
+}
