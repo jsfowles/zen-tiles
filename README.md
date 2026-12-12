@@ -17,7 +17,7 @@ With two toolbars, on a localhost tab, the developer bar is the only bar:
 - **Numbered tabs.** Each tab gets a mono number. It turns coral when open, pink while playing audio, and purple when pinned.
 - **Tab-stack folders.** Zen's filled folder icon becomes a small gray outline of two stacked tiles.
 - **One bar on localhost.** Zen 1.26b added a developer bar for local pages. Tiles flattens it to match. With two toolbars, it also hides the top bar on those tabs so you don't get two address bars.
-- **Localhost on top.** Local tabs sort to the top of your open tabs, under an accent LOCALHOST label, and count on their own: LH1, LH2. Only the drawn order changes, so dragging near the group can jump a little. Pinned tabs and tabs in folders stay put.
+- **Localhost on top.** Local tabs sort right under the space name, above New Tab, under an accent LOCALHOST label, and count on their own: LH1, LH2. Only the drawn order changes, so dragging near the group can jump a little. Pinned tabs and tabs in folders stay put.
 - **Matching top bar.** With two toolbars, on every other site, the top bar looks like the developer bar: back, forward, reload, then a mono address. The buttons stay in the same place when you switch to a localhost tab.
 
 ## Install

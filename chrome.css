@@ -204,15 +204,16 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
   }
 }
 
-/* Localhost tabs sort to the top of the open tabs, under an accent LOCALHOST
-   label and a rule, and count on their own (LH1, LH2…). Only the drawn order
+/* Localhost tabs sort right under the space name, under an accent LOCALHOST
+   label and above a rule, and count on their own (LH1, LH2…). Only the drawn order
    changes: dragging, Ctrl+Tab and Zen's own order follow the real one. Tabs
    inside folders and pinned tabs stay where they are. */
 .zen-workspace-normal-tabs-section > .tabbrowser-tab[zen-developer-mode] {
-  order: -1;
+  /* Ahead of the new tab button (-2), right under the space name. */
+  order: -3;
 }
 
-/* Keep the new tab button above the group. */
+/* Keep the new tab button above the other open tabs. */
 @media (-moz-pref("zen.view.show-newtab-button-top")) {
   #tabbrowser-arrowscrollbox-periphery {
     order: -2 !important;
