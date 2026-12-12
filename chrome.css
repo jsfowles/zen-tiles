@@ -21,6 +21,29 @@
   --tiles-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+/* Accent presets, picked with the tiles.accent setting (coral if unset).
+   "custom" uses tiles.accent-custom, which the mod managers set as
+   --tiles-accent-custom. */
+@media (-moz-pref("tiles.accent", "amber")) {
+  :root { --tiles-accent: #e0b25f; }
+}
+
+@media (-moz-pref("tiles.accent", "sage")) {
+  :root { --tiles-accent: #8fbf94; }
+}
+
+@media (-moz-pref("tiles.accent", "blue")) {
+  :root { --tiles-accent: #7aa2f7; }
+}
+
+@media (-moz-pref("tiles.accent", "violet")) {
+  :root { --tiles-accent: #a48bf0; }
+}
+
+@media (-moz-pref("tiles.accent", "custom")) {
+  :root { --tiles-accent: var(--tiles-accent-custom, #e07a5f); }
+}
+
 /* Zen builds most of its colors from these. The workspace color picker writes
    the first three inline, so they need !important to hold. */
 :root {
@@ -151,7 +174,7 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
    pinned, then open tabs. The number takes the tab's state: accent when
    open, pink while playing audio, purple when pinned. */
 :has(> .zen-workspace-pinned-tabs-section) {
-  counter-reset: tiles-tab;
+  counter-reset: tiles-tab tiles-dev;
 }
 
 :root[zen-sidebar-expanded="true"]
@@ -178,6 +201,77 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
 
   &:is([selected], [visuallyselected]) .tab-content::before {
     color: var(--tiles-accent);
+  }
+}
+
+/* Localhost tabs sort to the top of the open tabs, under an accent LOCALHOST
+   label and a rule, and count on their own (LH1, LH2…). Only the drawn order
+   changes: dragging, Ctrl+Tab and Zen's own order follow the real one. Tabs
+   inside folders and pinned tabs stay where they are. */
+.zen-workspace-normal-tabs-section > .tabbrowser-tab[zen-developer-mode] {
+  order: -1;
+}
+
+/* Keep the new tab button above the group. */
+@media (-moz-pref("zen.view.show-newtab-button-top")) {
+  #tabbrowser-arrowscrollbox-periphery {
+    order: -2 !important;
+  }
+}
+
+/* Zen outlines the open localhost tab in dashed yellow. Here it opens like
+   any other tab. */
+.tabbrowser-tab[zen-developer-mode][selected] .tab-background {
+  outline: none !important;
+}
+
+.zen-workspace-normal-tabs-section > .tabbrowser-tab:nth-child(1 of [zen-developer-mode]:not([hidden])) {
+  margin-top: 22px !important;
+
+  & .tab-stack {
+    position: relative;
+    overflow: visible;
+  }
+
+  & .tab-stack::before {
+    content: "LOCALHOST";
+    position: absolute;
+    inset-inline-start: 10px;
+    top: -17px;
+    font-family: var(--tiles-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--tiles-accent);
+  }
+}
+
+/* A rule under the group, centered in the gap before the other tabs. */
+.zen-workspace-normal-tabs-section > .tabbrowser-tab:nth-last-child(1 of [zen-developer-mode]:not([hidden])) {
+  margin-bottom: 17px !important;
+
+  & .tab-stack {
+    position: relative;
+    overflow: visible;
+  }
+
+  & .tab-stack::after {
+    content: "";
+    position: absolute;
+    inset-inline: 10px;
+    bottom: -9px;
+    height: 1px;
+    background: #2a2a2a;
+  }
+}
+
+:root[zen-sidebar-expanded="true"]
+  .tabbrowser-tab[zen-developer-mode]:not([zen-essential], [zen-empty-tab], [zen-glance-tab], [hidden]) {
+  counter-increment: tiles-dev;
+
+  & .tab-content::before {
+    content: "LH" counter(tiles-dev);
+    /* 10px keeps three characters inside the 18px number column. */
+    font-size: 10px;
   }
 }
 

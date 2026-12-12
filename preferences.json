@@ -1,0 +1,23 @@
+[
+  {
+    "property": "tiles.accent",
+    "label": "Accent color",
+    "type": "dropdown",
+    "defaultValue": "coral",
+    "options": [
+      { "label": "Coral (default)", "value": "coral" },
+      { "label": "Amber", "value": "amber" },
+      { "label": "Sage", "value": "sage" },
+      { "label": "Blue", "value": "blue" },
+      { "label": "Violet", "value": "violet" },
+      { "label": "Custom", "value": "custom" }
+    ]
+  },
+  {
+    "property": "tiles.accent-custom",
+    "label": "Custom accent: any CSS color, such as #7aa2ff",
+    "type": "string",
+    "border": "value",
+    "conditions": [{ "if": { "property": "tiles.accent", "value": "custom" } }]
+  }
+]

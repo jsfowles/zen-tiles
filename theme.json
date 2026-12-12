@@ -1,0 +1,19 @@
+{
+  "id": "4c55c8c7-3a75-4a86-b434-02591070d765",
+  "name": "Tiles",
+  "description": "True black, square tiles, numbered tabs and one accent color.",
+  "homepage": "https://github.com/jsfowles/zen-tiles",
+  "style": "https://raw.githubusercontent.com/jsfowles/zen-tiles/main/chrome.css",
+  "preferences": "https://raw.githubusercontent.com/jsfowles/zen-tiles/main/preferences.json",
+  "readme": "https://raw.githubusercontent.com/jsfowles/zen-tiles/main/README.md",
+  "image": "https://raw.githubusercontent.com/jsfowles/zen-tiles/main/screenshots/tiles.png",
+  "author": "jsfowles",
+  "version": "1.1.0",
+  "tags": [
+    "dark",
+    "minimal",
+    "tabs"
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}
