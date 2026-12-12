@@ -187,7 +187,8 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
     width: 18px;
     margin-inline-end: 6px;
     font-family: var(--tiles-mono);
-    font-size: 11px;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
     color: var(--tiles-dim);
   }
 
@@ -209,15 +210,29 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
    changes: dragging, Ctrl+Tab and Zen's own order follow the real one. Tabs
    inside folders and pinned tabs stay where they are. */
 .zen-workspace-normal-tabs-section > .tabbrowser-tab[zen-developer-mode] {
-  /* Ahead of the new tab button (-2), right under the space name. */
   order: -3;
 }
 
-/* Keep the new tab button above the other open tabs. */
-@media (-moz-pref("zen.view.show-newtab-button-top")) {
-  #tabbrowser-arrowscrollbox-periphery {
-    order: -2 !important;
-  }
+/* No New Tab button in the list: Cmd+T opens one. */
+#tabs-newtab-button,
+#vertical-tabs-newtab-button {
+  display: none !important;
+}
+
+/* Dividers share one gray: the line under the pinned tabs here, and the
+   rule under LOCALHOST below. */
+.pinned-tabs-container-separator {
+  --zen-pinned-separator-color: #333333 !important;
+}
+
+/* Clear, above the open tabs, reads in the mono caps of the labels, at
+   regular weight in the label gray. */
+.pinned-tabs-container-separator toolbarbutton .toolbarbutton-text {
+  font-family: var(--tiles-mono) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
 }
 
 /* Zen outlines the open localhost tab in dashed yellow. Here it opens like
@@ -241,6 +256,7 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
     top: -17px;
     font-family: var(--tiles-mono);
     font-size: 10px;
+    font-weight: 600;
     letter-spacing: 0.12em;
     color: var(--tiles-accent);
   }
@@ -261,7 +277,7 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
     inset-inline: 10px;
     bottom: -9px;
     height: 1px;
-    background: #2a2a2a;
+    background: #333333;
   }
 }
 
@@ -271,17 +287,86 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
 
   & .tab-content::before {
     content: "LH" counter(tiles-dev);
-    /* 10px keeps three characters inside the 18px number column. */
-    font-size: 10px;
   }
 }
 
 .zen-current-workspace-indicator-name {
   font-family: var(--tiles-mono) !important;
-  font-size: 11px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   color: var(--tiles-accent) !important;
+}
+
+/* Zen fades a hover tile in behind the space header, positioned so it paints
+   over the name. Lift the name above it, and square the tile. */
+.zen-current-workspace-indicator-name {
+  position: relative;
+}
+
+.zen-current-workspace-indicator::before {
+  border-radius: 0 !important;
+}
+
+/* The pinned-tabs chevron: two rounded 2px bars in a 10px box that each turn
+   90deg around their own centre over 300ms. Up while pinned tabs show, down
+   when they are collapsed, centred on the caps of the name. Zen's chevron is
+   an image, which can't hold the bars, so they hang off its stack and show
+   whenever Zen shows the chevron. */
+.zen-current-workspace-indicator-chevron {
+  list-style-image: none !important;
+}
+
+.zen-current-workspace-indicator-stack {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    width: 6.5px;
+    height: 2px;
+    border-radius: 8px;
+    background: var(--tiles-accent);
+    opacity: 0;
+    transition: transform 300ms, opacity 0.15s;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: calc(50% - 5px);
+    transform: translate(0, -0.25px) rotate(-45deg);
+  }
+
+  &::after {
+    right: calc(50% - 5px);
+    transform: translate(0, -0.25px) rotate(45deg);
+  }
+}
+
+:root[zen-sidebar-expanded] :is(zen-workspace[haspinnedtabs] .zen-current-workspace-indicator:hover, zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator) .zen-current-workspace-indicator-stack:not([zen-emoji-open="true"]) {
+  &::before,
+  &::after {
+    opacity: 1;
+  }
+}
+
+/* A space with no icon keeps the chevron in view, open or collapsed, instead
+   of sliding it in on hover. */
+:root[zen-sidebar-expanded] :is(zen-workspace[haspinnedtabs], zen-workspace[collapsedpinnedtabs]) .zen-current-workspace-indicator-stack[no-icon="true"]:not([zen-emoji-open="true"]) {
+  margin-inline-end: 0 !important;
+
+  &::before,
+  &::after {
+    opacity: 1;
+  }
+}
+
+zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator-stack {
+  &::before { transform: translate(0, -0.25px) rotate(45deg); }
+  &::after { transform: translate(0, -0.25px) rotate(-45deg); }
 }
 
 /* The top bar, when shown, is one flat tile: back, forward and reload, then a
