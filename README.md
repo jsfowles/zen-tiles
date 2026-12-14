@@ -21,7 +21,7 @@ With two toolbars, on a localhost tab, the developer bar is the only bar:
 - **One label style.** The space name, LOCALHOST and Clear share one 10px mono caps style, and tab numbers use even-width digits.
 - **A quieter space header.** The chevron that folds pinned tabs is two thin bars that turn up or down. On a space without an icon it stays in view instead of sliding in on hover.
 - **No New Tab row.** The New Tab button is gone from the tab list. Cmd+T opens a new tab.
-- **Matching top bar.** With two toolbars, on every other site, the top bar looks like the developer bar: back, forward, reload, then a mono address. The buttons stay in the same place when you switch to a localhost tab.
+- **Matching top bar.** With two toolbars, on every other site, the top bar looks like the developer bar: back, forward, reload, then a mono address. The buttons stay in the same place when you switch to a localhost tab. Buttons in both bars share one look: muted icons, a dim disabled arrow, and square tiles on hover and press.
 
 ## Install
 

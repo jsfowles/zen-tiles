@@ -450,6 +450,38 @@ zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator-stack {
   }
 }
 
+/* One look for every bar button. Zen sets these values on each button, so
+   they're set there. The address field's own icons keep theirs. */
+:is(#nav-bar, .zen-browser-toolbar[developer]) toolbarbutton:not(:is(#urlbar-container, .zen-browser-toolbar-address-box) *) {
+  --toolbarbutton-icon-fill: var(--tiles-muted) !important;
+  --toolbarbutton-background-color-active: var(--tiles-selected) !important;
+  --toolbarbutton-border-radius: 0px !important;
+
+  &[disabled] {
+    --toolbarbutton-icon-fill: var(--tiles-dim) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Zen's developer bar paints its own hover and icons, so point it at the
+   same values the top bar reads. */
+.zen-browser-toolbar[developer] toolbarbutton:not(.zen-browser-toolbar-address-box *) {
+  border-radius: var(--toolbarbutton-border-radius) !important;
+
+  &:not([disabled]):hover {
+    background-color: var(--toolbarbutton-background-color-hover) !important;
+  }
+
+  &:not([disabled]):is(:hover:active, [open], [checked]) {
+    background-color: var(--toolbarbutton-background-color-active) !important;
+  }
+
+  & > .toolbarbutton-icon {
+    fill: var(--toolbarbutton-icon-fill) !important;
+    fill-opacity: 1 !important;
+  }
+}
+
 /* On localhost tabs the developer bar carries the address, so the top bar
    collapses and the developer bar is the only one. The top bar comes back
    while the address field is in use (Cmd+L). Zero height instead of
