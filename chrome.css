@@ -53,6 +53,7 @@
 
   --zen-branding-paper: var(--tiles-bg) !important;
   --zen-branding-dark: var(--tiles-bg) !important;
+  --zen-branding-bg-reverse: var(--tiles-text) !important;
   --zen-themed-toolbar-bg-transparent: var(--tiles-bg) !important;
   --zen-colors-border: var(--tiles-rule) !important;
   --zen-colors-tertiary: var(--tiles-tile) !important;
