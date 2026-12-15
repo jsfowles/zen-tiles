@@ -22,6 +22,8 @@ With two toolbars, on a localhost tab, the developer bar is the only bar:
 - **A quieter space header.** The chevron that folds pinned tabs is two thin bars that turn up or down. On a space without an icon it stays in view instead of sliding in on hover.
 - **No New Tab row.** The New Tab button is gone from the tab list. Cmd+T opens a new tab.
 - **Matching top bar.** With two toolbars, on every other site, the top bar looks like the developer bar: back, forward, reload, then a mono address. The buttons stay in the same place when you switch to a localhost tab. Buttons in both bars share one look: muted icons, a dim disabled arrow, and square tiles on hover and press.
+- **A square address box.** When the address field opens, it keeps the bar's height and mono text, on solid black with square corners, instead of Zen's tall, rounded, see-through box.
+- **Unloaded tabs sit back.** Tabs Zen hasn't loaded yet get a dim title and a gray icon until you open them.
 
 ## Install
 
@@ -59,6 +61,10 @@ Zen hides `http://` and `www.` in the top bar. To see full addresses like the de
 - **It overrides your workspace colors.** The theme sets its own background, so Zen's workspace color picker won't change anything while it's on.
 - **Custom folder icons are hidden.** The tab-stack icon replaces any icon you've set on a folder.
 - **Web pages are untouched.** Sites keep their own light or dark mode.
+
+## Extras
+
+`extras/` holds an optional script for macOS that adds more on top: groups for preview, pull request and issue tabs, short tags at the end of each row, and extension buttons in the developer bar. It needs a script loader inside Zen.app, which its install script sets up. See [extras/README.md](extras/README.md).
 
 ## Uninstall
 

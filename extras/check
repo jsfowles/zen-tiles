@@ -1,0 +1,60 @@
+#!/bin/zsh
+# Check the loader and the chrome link, look for private names, then run the
+# groups, bars and previews checks in a hidden Zen.
+HERE=${0:A:h}
+source $HERE/profile.zsh
+PROFILE=$(zen_profile) || exit 1
+APP=/Applications/Zen.app/Contents/Resources
+link="$PROFILE/chrome"
+fails=()
+
+cmp -s "$HERE/loader/config.js" "$APP/config.js" &&
+  cmp -s "$HERE/loader/config-prefs.js" "$APP/defaults/pref/config-prefs.js" ||
+  fails+="loader: missing or changed in Zen.app. Run extras/install, then restart Zen."
+[[ -L $link && ${link:A} == $HERE/chrome ]] ||
+  fails+="link: the profile's chrome folder doesn't link here. Run extras/install."
+
+# Names that must stay out of this public repo: one extended regex per line
+# in extras/private-names, which git ignores.
+echo "## Names"
+names=$HERE/private-names
+if [[ -f $names ]]; then
+  pats=$(mktemp -t tiles-names); files=$(mktemp -t tiles-files)
+  grep -vE '^[[:space:]]*(#|$)' $names > $pats
+  git -C ${HERE:h} ls-files --cached --others --exclude-standard > $files
+  # grep and git grep exit 0 on a match, 1 on none and 2 or more on an error,
+  # such as a broken pattern.
+  lines=$(git -C ${HERE:h} grep -I -n -i -E --untracked -f $pats -- . ':!extras/private-names'); in_lines=$?
+  paths=$(grep -i -E -f $pats $files); in_paths=$?
+  rm -f $pats $files
+  if (( in_lines > 1 || in_paths > 1 )); then
+    fails+="names: the check failed to run; see the error under Names"
+  elif [[ -n $lines$paths ]]; then
+    print -rl -- $lines $paths
+    fails+="names: private names in the repo (listed under Names)"
+  else
+    echo "0 private names in tracked or new files"
+  fi
+else
+  echo "No extras/private-names, so the name check was skipped."
+fi
+
+# Serve the test pages on 3000, or the next free port if a dev server has it.
+web=3000
+while nc -z 127.0.0.1 $web 2>/dev/null; do (( web++ )); done
+export WEB_PORT=$web
+(( web == 3000 )) || echo "Port 3000 is busy, so the test pages use $web."
+
+echo "\n## Groups"
+$HERE/test/check-groups.sh live || fails+="groups check"
+echo "\n## Bars"
+$HERE/test/check-bars.sh || fails+="bar check"
+echo "\n## Previews"
+$HERE/test/check-previews.sh || fails+="previews check"
+
+echo
+if (( $#fails )); then
+  print -l "FAILED:" "  "${^fails}
+  exit 1
+fi
+echo "All checks pass: loader, link, names, groups, bars and previews."

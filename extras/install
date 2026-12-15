@@ -1,0 +1,34 @@
+#!/bin/zsh
+# Link the Zen profile's chrome folder to extras/chrome, and copy the loader into Zen.app.
+# Safe to run again, for example after a Zen update drops the loader.
+set -eu
+HERE=${0:A:h}
+source $HERE/profile.zsh
+PROFILE=$(zen_profile)
+APP=/Applications/Zen.app/Contents/Resources
+link="$PROFILE/chrome"
+
+if [[ -L $link ]]; then
+  [[ ${link:A} == $HERE/chrome ]] || { echo "chrome links to ${link:A}, not this repo. Stopping." >&2; exit 1; }
+  echo "chrome: already linked"
+else
+  if [[ -e $link ]]; then
+    aside="$link.before-link-$(date +%Y%m%d-%H%M%S)"
+    mv "$link" "$aside"
+    echo "chrome: moved the old folder to ${aside:t}"
+  fi
+  ln -s "$HERE/chrome" "$link"
+  echo "chrome: linked to $HERE/chrome"
+fi
+
+put() {
+  if cmp -s "$1" "$2"; then
+    echo "loader: ${2:t} is current"
+  else
+    mkdir -p "${2:h}"; cp "$1" "$2"
+    echo "loader: copied ${2:t}"
+  fi
+}
+put "$HERE/loader/config.js" "$APP/config.js"
+put "$HERE/loader/config-prefs.js" "$APP/defaults/pref/config-prefs.js"
+echo "Restart Zen to load any change."

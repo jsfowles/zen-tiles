@@ -1,0 +1,106 @@
+/*
+ * Tiles extras: the styles for JS/dev-previews.uc.js. The theme comes from
+ * tiles.css, a link to the repo's chrome.css, so this browser runs the same
+ * theme the mod ships.
+ */
+@import url("tiles.css");
+
+/* Groups sort right under the space name, each under an accent label with
+   its size, and number on their own (LH1…). The script sorts the tabs into
+   groups and writes their labels, numbers and order. Only the drawn order
+   changes: drag, Ctrl+Tab and Zen's own order still follow the real one. */
+.zen-workspace-normal-tabs-section > .tabbrowser-tab[tiles-group] {
+  order: var(--tiles-order);
+}
+
+.zen-workspace-normal-tabs-section > .tabbrowser-tab:has(> .tab-stack[tiles-label]) {
+  margin-top: 22px !important;
+
+  & .tab-stack {
+    position: relative;
+    overflow: visible;
+  }
+
+  & .tab-stack::before {
+    content: attr(tiles-label);
+    position: absolute;
+    inset-inline-start: 10px;
+    top: -17px;
+    font-family: var(--tiles-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--tiles-accent);
+  }
+}
+
+/* Space after each group. The next group's label is divider enough; only
+   the last group gets a rule (below). */
+.zen-workspace-normal-tabs-section > .tabbrowser-tab[tiles-group-last] {
+  margin-bottom: 17px !important;
+}
+
+/* A rule under the last group, centered in the gap before the other tabs. */
+.zen-workspace-normal-tabs-section > .tabbrowser-tab[tiles-group-end] {
+  & .tab-stack {
+    position: relative;
+    overflow: visible;
+  }
+
+  & .tab-stack::after {
+    content: "";
+    position: absolute;
+    inset-inline: 10px;
+    bottom: -9px;
+    height: 1px;
+    background: #333333;
+  }
+}
+
+:root[zen-sidebar-expanded="true"] .tabbrowser-tab:has(.tab-content[tiles-number]) {
+  counter-increment: none;
+
+  & .tab-content::before {
+    content: attr(tiles-number);
+  }
+}
+
+/* A tab can end its row with a short mono tag: a PR number (#1575), a port
+   (:3000), a ticket ID (ABC-123), or 2× when the page is open twice. The
+   close button takes its place on hover. */
+.tab-content[tiles-tag]::after {
+  content: attr(tiles-tag);
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline: 8px 4px;
+  font-family: var(--tiles-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tiles-dim);
+}
+
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-content[tiles-tag]::after {
+  color: var(--tiles-muted);
+}
+
+.tabbrowser-tab:hover .tab-content[tiles-tag]::after {
+  display: none;
+}
+
+/* Extension buttons the script moves into the developer bar: the bar's own
+   28px buttons, after a divider like the bar's own groups. */
+.zen-browser-toolbar > .tiles-extensions {
+  gap: 4px;
+
+  & toolbarbutton {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  & toolbarbutton > .toolbarbutton-icon,
+  & toolbarbutton > .toolbarbutton-badge-stack {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 5px !important;
+  }
+}

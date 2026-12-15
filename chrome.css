@@ -9,6 +9,7 @@
 :root {
   --tiles-bg: #000000;
   --tiles-tile: #040405;
+  --tiles-surface: #0d0d0e;
   --tiles-hover: #0c0c0d;
   --tiles-selected: #131314;
   --tiles-rule: #222222;
@@ -56,11 +57,11 @@
   --zen-branding-bg-reverse: var(--tiles-text) !important;
   --zen-themed-toolbar-bg-transparent: var(--tiles-bg) !important;
   --zen-colors-border: var(--tiles-rule) !important;
-  --zen-colors-tertiary: var(--tiles-tile) !important;
+  --zen-colors-tertiary: var(--tiles-surface) !important;
   --zen-colors-input-bg: var(--tiles-tile) !important;
   --zen-urlbar-background: var(--tiles-tile) !important;
-  --zen-dialog-background: var(--tiles-tile) !important;
-  --arrowpanel-background: var(--tiles-tile) !important;
+  --zen-dialog-background: var(--tiles-surface) !important;
+  --arrowpanel-background: var(--tiles-surface) !important;
   --arrowpanel-color: var(--tiles-text) !important;
   --arrowpanel-border-color: var(--tiles-rule) !important;
   --toolbarbutton-background-color-hover: var(--tiles-hover) !important;
@@ -99,35 +100,34 @@
 }
 
 /* Tabs: flat tiles, gray until open. The open tab lifts and gets a 2px
-   accent edge. */
+   accent edge: a gradient strip that stays zero tall until the tab opens. */
 #tabbrowser-tabs {
   --tab-margin-block: 0px !important;
   --tab-background-color-selected: var(--tiles-selected) !important;
 }
 
-.tabbrowser-tab .tab-background {
-  margin: 0 !important;
-  border: none !important;
+.tabbrowser-tab:not([zen-essential]) .tab-background {
   border-radius: 0 !important;
-  background: var(--tiles-tile) !important;
+  background: linear-gradient(var(--tiles-accent), var(--tiles-accent)) left center / 2px 0% no-repeat, var(--tiles-tile) !important;
   box-shadow: none !important;
 }
 
-.tabbrowser-tab:hover .tab-background {
-  background: var(--tiles-hover) !important;
+.tabbrowser-tab:not([zen-essential]):hover .tab-background {
+  background-color: var(--tiles-hover) !important;
 }
 
-.tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
-  background: var(--tiles-selected) !important;
-  box-shadow: inset 2px 0 0 var(--tiles-accent) !important;
+.tabbrowser-tab:not([zen-essential]):is([selected], [visuallyselected]) .tab-background {
+  background-color: var(--tiles-selected) !important;
+  background-size: 2px 100%, auto !important;
 }
 
 .tabbrowser-tab:not([selected], [visuallyselected]) {
   color: var(--tiles-muted) !important;
 }
 
-/* Essentials are one block of tiles with no gaps. Doubled class to outrank
-   mods that set their own gap. */
+/* Essentials are one block of tiles with no gaps. Only hover and the open
+   tile lift off the black. Doubled class to outrank mods that set their own
+   gap. */
 .zen-essentials-container.zen-essentials-container {
   gap: 0 !important;
   padding: 0 !important;
@@ -136,6 +136,23 @@
 
 .tabbrowser-tab[zen-essential] {
   margin: 0 !important;
+}
+
+.tabbrowser-tab[zen-essential] .tab-background {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(var(--tiles-accent), var(--tiles-accent)) left center / 2px 0% no-repeat, var(--tiles-tile) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab[zen-essential]:hover .tab-background {
+  background-color: var(--tiles-hover) !important;
+}
+
+.tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-background {
+  background-color: var(--tiles-selected) !important;
+  background-size: 2px 100%, auto !important;
 }
 
 /* Zen paints the open essential with a rounded, accent-tinted fill and a
@@ -209,8 +226,10 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
 /* Localhost tabs sort right under the space name, under an accent LOCALHOST
    label and above a rule, and count on their own (LH1, LH2…). Only the drawn order
    changes: dragging, Ctrl+Tab and Zen's own order follow the real one. Tabs
-   inside folders and pinned tabs stay where they are. */
-.zen-workspace-normal-tabs-section > .tabbrowser-tab[zen-developer-mode] {
+   inside folders and pinned tabs stay where they are. The optional script in
+   extras/ draws fuller groups and sets [tiles-groups] on the root, which
+   turns these localhost rules off. */
+:root:not([tiles-groups]) .zen-workspace-normal-tabs-section > .tabbrowser-tab[zen-developer-mode] {
   order: -3;
 }
 
@@ -242,7 +261,7 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
   outline: none !important;
 }
 
-.zen-workspace-normal-tabs-section > .tabbrowser-tab:nth-child(1 of [zen-developer-mode]:not([hidden])) {
+:root:not([tiles-groups]) .zen-workspace-normal-tabs-section > .tabbrowser-tab:nth-child(1 of [zen-developer-mode]:not([hidden])) {
   margin-top: 22px !important;
 
   & .tab-stack {
@@ -264,7 +283,7 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
 }
 
 /* A rule under the group, centered in the gap before the other tabs. */
-.zen-workspace-normal-tabs-section > .tabbrowser-tab:nth-last-child(1 of [zen-developer-mode]:not([hidden])) {
+:root:not([tiles-groups]) .zen-workspace-normal-tabs-section > .tabbrowser-tab:nth-last-child(1 of [zen-developer-mode]:not([hidden])) {
   margin-bottom: 17px !important;
 
   & .tab-stack {
@@ -282,7 +301,7 @@ zen-folder:not([collapsed]) > .tab-group-label-container .tab-group-folder-icon:
   }
 }
 
-:root[zen-sidebar-expanded="true"]
+:root[zen-sidebar-expanded="true"]:not([tiles-groups])
   .tabbrowser-tab[zen-developer-mode]:not([zen-essential], [zen-empty-tab], [zen-glance-tab], [hidden]) {
   counter-increment: tiles-dev;
 
@@ -421,10 +440,59 @@ zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator-stack {
   &:hover .urlbar-background {
     background: var(--tiles-hover) !important;
   }
+}
 
-  & .urlbar-input {
-    font-family: var(--tiles-mono) !important;
-    font-size: 11px !important;
+#urlbar .urlbar-input {
+  font-family: var(--tiles-mono) !important;
+  font-size: 11px !important;
+}
+
+/* Open, the address box keeps the closed bar's height and the Tiles look:
+   square, solid black, edged like the other panels. Zen draws it taller,
+   rounded and see-through. */
+#urlbar[breakout-extend] {
+  --urlbar-container-height: 36px !important;
+
+  &,
+  & .urlbar-background {
+    border-radius: 0 !important;
+  }
+
+  & .urlbar-background {
+    background-color: var(--tiles-bg) !important;
+    backdrop-filter: none !important;
+    outline-color: var(--tiles-rule) !important;
+  }
+}
+
+.urlbarView-row,
+.urlbarView-favicon,
+.urlbarView-shortcutContent,
+.urlbarView-prettyName,
+.urlbarView-tabGroup {
+  border-radius: 0 !important;
+}
+
+/* Hover and selection ease in rather than snap. Short enough to feel
+   instant, and off for anyone who asks the system for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  #urlbar .urlbar-background {
+    transition: background-color 120ms ease-out !important;
+  }
+
+  .tabbrowser-tab .tab-background {
+    transition: background-color 120ms ease-out !important;
+  }
+
+  .tabbrowser-tab,
+  .tabbrowser-tab .tab-content::before,
+  .tab-group-folder-icon::before {
+    transition: color 120ms ease-out, background-color 120ms ease-out;
+  }
+
+  #nav-bar toolbarbutton > .toolbarbutton-icon,
+  .zen-browser-toolbar[developer] toolbarbutton > .toolbarbutton-icon {
+    transition: background-color 120ms ease-out;
   }
 }
 
@@ -485,10 +553,14 @@ zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator-stack {
 
 /* On localhost tabs the developer bar carries the address, so the top bar
    collapses and the developer bar is the only one. The top bar comes back
-   while the address field is in use (Cmd+L). Zero height instead of
-   display: none keeps the field focusable. */
-:root:has(.tabbrowser-tab[zen-developer-mode][selected]:not([split-view]))
-  #zen-appcontent-navbar-wrapper:not(:has(#urlbar:is([breakout-extend], [zen-inline-urlbar], [focused]))) {
+   while the address field opens in place, and while the phone view
+   (Responsive Design Mode) is on, which hides the developer bar. Zen's
+   floating address box sits in the top layer, so it shows without the top
+   bar. Focus alone doesn't count: Zen focuses the field a frame before it
+   floats the box. Zero height instead of display: none keeps the field
+   focusable. */
+:root:has(.tabbrowser-tab[zen-developer-mode][selected]:not([split-view])):not(:has(.browserSidebarContainer.deck-selected.responsive-mode))
+  #zen-appcontent-navbar-wrapper:not(:has(#urlbar:is([breakout-extend], [zen-inline-urlbar]):not([zen-floating-urlbar="true"]))) {
   height: 0 !important;
   min-height: 0 !important;
   max-height: 0 !important;
@@ -497,10 +569,31 @@ zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator-stack {
   overflow: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+
+  & #urlbar[zen-floating-urlbar="true"] {
+    pointer-events: auto !important;
+  }
 }
 
 /* Zen hides these in the developer bar because the top bar has them. With
    the top bar collapsed, back, forward and reload live here. */
 .zen-browser-toolbar[developer] > .zen-browser-toolbar-navigation {
   display: flex !important;
+}
+
+/* Tabs Zen has unloaded (or not yet restored) sit back: dim title and
+   number, and a gray, faded icon. They reload when opened. */
+.tabbrowser-tab[pending]:not([selected], [visuallyselected]) {
+  & .tab-label {
+    color: var(--tiles-dim) !important;
+  }
+
+  & .tab-icon-image {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+}
+
+:root[zen-sidebar-expanded="true"] .tabbrowser-tab[pending]:not([selected], [visuallyselected]) .tab-content::before {
+  color: #3d3d3d !important;
 }
